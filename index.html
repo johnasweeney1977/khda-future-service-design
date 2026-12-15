@@ -632,9 +632,24 @@ a.btn{text-decoration:none;display:inline-block}
 @media (max-width:1100px){.fw{grid-template-columns:1fr}}
 
 /* ── SD v1.0 · rule card, project tracker, personas ── */
+.gs-box{margin-bottom:14px}
+.gs-box .gs-h{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.gs-box .gs-s{font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:12px}
+.gs-crit{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.gs-crit div{border:1px solid var(--bdr);border-radius:9px;padding:8px 10px;font-size:11px;color:var(--tx2);line-height:1.5}
+.gs-crit b{display:block;font-size:11.5px;color:var(--tx);margin-bottom:2px}
+.gs-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-2>div{border:1px solid var(--bdr);border-radius:9px;padding:10px 12px;border-top:3px solid var(--d2)}
+.gs-2>div.weak{border-top-color:var(--d3)}
+.gs-2 .k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--d2);margin-bottom:4px}
+.gs-2 .weak .k{color:var(--d3)}
+.gs-2 .t{font-size:11.5px;color:var(--tx2);line-height:1.6}
+.gs-2 .eg{font-size:11px;color:var(--tx3);line-height:1.5;margin-top:6px;font-style:italic}
+.gs-foot{font-size:11.5px;color:var(--tx2);line-height:1.6;margin-top:10px}
+@media (max-width:900px){.gs-crit{grid-template-columns:1fr 1fr}.gs-2{grid-template-columns:1fr}}
 .rule-card{background:var(--tl);border:1px solid rgba(13,148,136,.28);color:#115E59;border-radius:10px;padding:10px 14px;font-size:12px;line-height:1.55}
 .rule-card b{color:#0F4F4A}
-.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px}
+.trk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .trk-k{font-size:9.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
 .trk-big{display:flex;align-items:baseline;gap:8px}
 .trk-big #trk-count{font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
@@ -712,7 +727,7 @@ a.btn{text-decoration:none;display:inline-block}
     <button class="tb-tab" data-tab="personas" role="tab">Personas</button>
   </div>
   <div class="tb-right">
-    <div class="tb-badge">SD v1.1</div>
+    <div class="tb-badge">SD v1.2</div>
     <div class="tb-count" id="tb-count">0 signals</div>
     <button class="btn sm" id="btn-refresh" title="Reload the latest signals from the shared database">↻ Refresh</button>
     <button class="tb-gear" id="btn-settings" title="Settings">⚙</button>
@@ -750,10 +765,6 @@ a.btn{text-decoration:none;display:inline-block}
           <div><div class="trk-k">By organisation</div><div id="trk-orgs" class="trk-list"></div></div>
           <div><div class="trk-k">By service-design lens</div><div id="trk-lenses" class="trk-list"></div></div>
         </div>
-      </div>
-      <div class="card">
-        <div class="trk-k">Project phases <span style="text-transform:none;letter-spacing:0;font-weight:400">· indicative dates, to be confirmed in the project timeline</span></div>
-        <div class="trk-phases" id="trk-phases"></div>
       </div>
     </div>
 
@@ -801,7 +812,7 @@ a.btn{text-decoration:none;display:inline-block}
     </div>
 
     <div class="footer">
-      <div>KHDA Future Foresight · Future of Service Design · Signals Platform SD v1.1 (built on the Signals Scanning Platform v0.9) · Signals, scenarios and personas are provisional working judgements from open sources, not official KHDA positions.</div>
+      <div>KHDA Future Foresight · Future of Service Design · Signals Platform SD v1.2 (built on the Signals Scanning Platform v0.9) · Signals, scenarios and personas are provisional working judgements from open sources, not official KHDA positions.</div>
       <div class="chip m">External sources only</div>
     </div>
   </div>
@@ -836,6 +847,27 @@ a.btn{text-decoration:none;display:inline-block}
 <!-- ══════════ TAB 2 · SIGNAL INPUT ══════════ -->
 <div class="pane" id="pane-input">
   <div class="pg" style="max-width:900px">
+    <div class="card gs-box">
+      <div class="gs-h">What makes a good signal</div>
+      <div class="gs-s">A signal is an early sign of change that could matter: a small, current piece of <b>evidence</b> (a pilot, a policy, a product, a study, a new behaviour) that points to a change which could reshape how services are designed and delivered. Evidence, not opinion: something that has actually happened, launched or been published.</div>
+      <div class="gs-crit">
+        <div><b>Specific</b>One thing that happened</div>
+        <div><b>Sourced</b>A public link anyone can open</div>
+        <div><b>New or surprising</b>Not something we all already know</div>
+        <div><b>Relevant</b>It touches how services are designed</div>
+        <div><b>Explained</b>It says why it matters: the "so what"</div>
+      </div>
+      <div class="gs-2">
+        <div><div class="k">Strong signal</div>
+          <div class="t">Well-evidenced, widely reported and already moving: official decisions, data, several credible sources. Its impact is clear and arguable. Strong signals <b>confirm the direction</b> of change.</div>
+          <div class="eg">e.g. a government rolls out one AI assistant across all its agencies' services.</div></div>
+        <div class="weak"><div class="k">Weak signal</div>
+          <div class="t">Early, odd and at the edges: little evidence yet, often from an unusual source (a pilot, a start-up, a niche blog or study), with an unclear impact. Easy to dismiss, but often the most valuable, because this is where <b>scenarios get their surprise</b>.</div>
+          <div class="eg">e.g. a small city lets residents send a personal AI agent to book and renew services on their behalf.</div></div>
+      </div>
+      <div class="gs-foot"><b>Aim for a mix.</b> Whether a signal is strong or weak depends on context and perspective, and both are useful. A non-sensitive observation counts too, such as something you saw at a conference or abroad. Check the library for duplicates and prefer recent sources.</div>
+    </div>
+
     <div class="sec" style="margin-top:2px">Signal input</div>
 
     <div class="stepper">
@@ -3372,7 +3404,8 @@ function renderTracker(){
   const ml = Math.max(1, ...lens.map(x=>x[1]));
   document.getElementById('trk-lenses').innerHTML = lens.map(([l,k])=>bar(l,k,ml)).join('');
   const today = new Date().toISOString().slice(0,10);
-  document.getElementById('trk-phases').innerHTML = PHASES.map(ph=>{
+  const phEl = document.getElementById('trk-phases');   // SD v1.2: phases box removed from Overview
+  if(phEl) phEl.innerHTML = PHASES.map(ph=>{
     const st = today>ph.end ? 'done' : (today>=ph.start ? 'now' : '');
     const tag = ph.where==='off' ? '<span class="ph-tag">off-platform</span>' : (st==='now' ? '<span class="ph-tag">now</span>' : '');
     return '<div class="ph '+st+(ph.where==='off'?' off':'')+'"><div class="dt"></div><div><div class="ph-n">'+esc(ph.name)+tag+'</div><div class="ph-s">'+esc(ph.note)+'</div></div>'
